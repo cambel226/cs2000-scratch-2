@@ -68,7 +68,7 @@ where:
   semesters-to-go(wedding-cakes, so-far) is 3
 end 
 
-fun still-to-take(pl :: Plan, tran :: Transcript) -> List<string>: 
+fun still-to-take(pl :: Plan, tran :: Transcript) -> List<String>: 
   doc: "given the two data types, the function orders the courses that still need to be taken in an order of how they should be taken" 
   cases(Plan) pl: 
     | nothing-needed => [list: ] 
@@ -78,7 +78,14 @@ fun still-to-take(pl :: Plan, tran :: Transcript) -> List<string>:
         still-to-take(needs-a, tran) + still-to-take(needs-b, tran) + [list: title]
       end 
   end 
+where: 
+  still-to-take(nothing-needed, no-courses) is [list: ]
+  still-to-take(wedding-cakes, no-courses) is [list: "Baking Basics", "Frosting", "Layer Cakes", "Candy Making", "Sugar Work", "Wedding Cakes"]
+end
 
+fun ready-now(pl :: Plan, tran :: Transcript) -> List<String>: 
+  doc: "..." 
+  cases(Plan) pl: 
         
       
 
