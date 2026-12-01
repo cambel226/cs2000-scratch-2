@@ -79,3 +79,32 @@ where:
   map-leaves(lam(x) : x + 2 end, leaf(3)) is leaf(5)
   map-leaves(lam(x) : x - 2 end, node(leaf(5), leaf(7))) is node(leaf(3), leaf(5))
     end 
+
+
+#tree2 = node(leaf("a"), node(leaf("b"), leaf("c"))) 
+
+#|fun parenthesize<a>(bt :: BinTree<a>) -> String: 
+  doc: "..." 
+  cases (BinTree) bt: 
+    | leaf(val) => "(" + val + "" + ")"
+    | node(l, r) => node(parenthesize(l), (parenthesize(r)))
+  end   
+where: 
+ parenthesize(leaf("hello")) is "(hello)" 
+parenthesize(tree2) is "(a (b c))"
+   end |#
+
+#Design a function count-internal-nodes that, given the BinTree data definition below, takes a BinTree and returns the total number of internal nodes (non-leaf nodes) in the tree
+
+data BinTree<a>:
+  | leaf(val :: a)
+  | node(left :: BinTree<a>, right :: BinTree<a>)
+end
+
+fun count-internal-nodes<a>(bt :: BinTree<a>) -> Number: 
+  doc: "..."
+  cases(BinTree) bt: 
+    | leaf(val) => total + 0 
+    | node(l, r) => 1 + count-internal_nodes(l) + count-internal-nodes(r) 
+  end '
+  
