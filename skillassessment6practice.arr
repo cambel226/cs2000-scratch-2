@@ -96,15 +96,86 @@ parenthesize(tree2) is "(a (b c))"
 
 #Design a function count-internal-nodes that, given the BinTree data definition below, takes a BinTree and returns the total number of internal nodes (non-leaf nodes) in the tree
 
-data BinTree<a>:
-  | leaf(val :: a)
-  | node(left :: BinTree<a>, right :: BinTree<a>)
-end
+tree4 = node(leaf(10), node(leaf(3), leaf(45))) 
 
-fun count-internal-nodes<a>(bt :: BinTree<a>) -> Number: 
+#data BinTree<a>:
+#| leaf(val :: a)
+# | node(left :: BinTree<a>, right :: BinTree<a>)
+   #end |# 
+
+fun count-internal-nodesy<a>(bt :: BinTree<a>) -> Number: 
   doc: "..."
+  total = 0 
   cases(BinTree) bt: 
     | leaf(val) => total + 0 
-    | node(l, r) => 1 + count-internal_nodes(l) + count-internal-nodes(r) 
-  end '
-  
+    | node(l, r) => 1 + count-internal-nodesy(l) + count-internal-nodesy(r) 
+  end 
+where: 
+  count-internal-nodesy(leaf(1)) is 0 
+  count-internal-nodesy(tree4) is 2
+end 
+
+#Design a function that takes a BinTree<Number> and returns the largest leaf value.
+
+fun tree-max<a>(bt :: BinTree<a>) -> Number: 
+  doc: "given the data type which is a number this function returns the highest leaf value in the tree" 
+  cases (BinTree) bt:
+    | leaf(val) => (val) 
+    | node(l, r) => num-max(tree-max(l), tree-max(r))
+  end 
+where: 
+  tree-max(leaf(3)) is 3 
+  tree-max(tree4) is 45 
+end 
+
+
+#Design a function that takes a BinTree<a> and returns its height. A leaf has height 0, and a node has height 1 more than its taller subtree.
+
+fun Height<a>(bt :: BinTree<a>) -> Number: 
+  doc: "given the data type it returns the height of the tree which is measured in the amount of nodes"  
+  cases (BinTree) bt: 
+    | leaf(val) => 0 
+    | node(l, r) => 1 + num-max(Height(l), Height(r)) 
+  end 
+where: 
+  Height(tree4) is 2
+end 
+
+# Design a function that takes a BinTree<a> and returns a List<a> of the leaf values in order from left to right.
+
+fun tree-to-list<a>(bt :: BinTree<a>) -> List<a>: 
+  doc: "given the data type the function returns the leaf value in order from left to right in a list" 
+  cases (BinTree) bt: 
+    | leaf(val) => [list: val] 
+    | node(l, r) => tree-to-list(l) + tree-to-list(r)
+  end 
+where: 
+  tree-to-list(tree4) is [list: 10, 3, 45] 
+end 
+
+# all-positive?: Design a function that takes a BinTree and returns #true only if every value in the tree is positive.
+
+fun all-positives<a>(bt :: BinTree<a>) -> Boolean: 
+  doc: "returns true if every value in the tree is positive" 
+  cases(BinTree) bt: 
+    | leaf(val) => val > 0
+    | node(l, r) => all-positives(l) and all-positives(r) 
+  end 
+where: 
+  all-positives(tree4) is true 
+  all-positives(leaf(-1)) is false 
+end 
+
+#Design a function that takes a BinTree and returns the sum of the values in its leafs
+fun sum-of-leafs<a>(bt :: BinTree<a>) -> Number: 
+  doc: "..." 
+  cases(BinTree) bt: 
+    | leaf(val) => val 
+    | node(l, r) => sum-of-leafs(l) + sum-of-leafs(r) 
+  end 
+where: 
+  sum-of-leafs(tree4) is 58  
+  sum-of-leafs(leaf(10)) is 10 
+  sum-of-leafs(node(leaf(1), node(leaf(2), leaf(3)))) is 6
+  sum-of-leafs(node(node(leaf(1), leaf(4)),node(leaf(-2), node(leaf(8), leaf(5))))) is 16
+end 
