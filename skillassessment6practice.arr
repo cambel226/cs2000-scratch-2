@@ -179,3 +179,11 @@ where:
   sum-of-leafs(node(leaf(1), node(leaf(2), leaf(3)))) is 6
   sum-of-leafs(node(node(leaf(1), leaf(4)),node(leaf(-2), node(leaf(8), leaf(5))))) is 16
 end 
+
+# Design a function that takes a BinTree and returns a new BinTree with the same shape, where every value is doubled.
+
+fun doubled<a>(bt :: BinTree<a>) -> BinTree<a>: 
+  doc: "..." 
+  cases(BinTree) bt: 
+    | leaf(val) => 
+    | node(l, r) => 
