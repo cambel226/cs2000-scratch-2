@@ -518,3 +518,16 @@ player2 = double_score(player1)
 print("player1:", player1)
 print("player2:", player2)
 print("Same player object?", player1 is player2)
+
+
+from dataclasses import dataclass
+@dataclass
+class Counter:
+    value: int
+
+counter1 = Counter(10)
+counter2 = counter1
+counter2.value = 20 
+
+print("counter1:", counter1)
+print("counter2:", counter2)
